@@ -1,11 +1,11 @@
 {
   "name": "koalablog-plugin-release",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "build": "pnpm --filter obsidian-koalablog build",
+    "build": "node scripts/build-release.mjs",
     "test": "pnpm --filter obsidian-koalablog test",
     "typecheck": "pnpm --filter obsidian-koalablog typecheck",
     "test:layout": "pnpm --filter obsidian-koalablog test:layout"

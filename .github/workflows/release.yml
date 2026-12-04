@@ -1,0 +1,44 @@
+name: Release plugin
+
+on:
+  push:
+    tags: ['[0-9]*.[0-9]*.[0-9]*']
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - name: Build and test the tagged source
+        run: |
+          test "$GITHUB_REF_NAME" = "$(node -p 'require("./manifest.json").version')"
+          npm install --global pnpm@10.14.0
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm build
+      - name: Check a second build in a fresh directory
+        run: |
+          second=$(mktemp -d)
+          git archive HEAD | tar -x -C "$second"
+          (cd "$second" && pnpm install --offline --frozen-lockfile && pnpm build)
+          for asset in main.js styles.css manifest.json; do cmp "$asset" "$second/$asset"; done
+      - name: Attest the release assets
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
+      - name: Publish the three attested files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Koalablog $GITHUB_REF_NAME" --generate-notes main.js styles.css manifest.json
