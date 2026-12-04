@@ -21,15 +21,14 @@ jobs:
       - name: Build and test the tagged source
         run: |
           test "$GITHUB_REF_NAME" = "$(node -p 'require("./manifest.json").version')"
-          npm install --global pnpm@10.14.0
-          pnpm install --frozen-lockfile
-          pnpm test
-          pnpm build
+          npm ci
+          npm test
+          npm run build
       - name: Check a second build in a fresh directory
         run: |
           second=$(mktemp -d)
           git archive HEAD | tar -x -C "$second"
-          (cd "$second" && pnpm install --offline --frozen-lockfile && pnpm build)
+          (cd "$second" && npm ci --offline && npm run build)
           for asset in main.js styles.css manifest.json; do cmp "$asset" "$second/$asset"; done
       - name: Attest the release assets
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4

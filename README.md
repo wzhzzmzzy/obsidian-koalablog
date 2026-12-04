@@ -17,12 +17,12 @@ The plugin contacts your configured site to access the directory, article conten
 
 ## Build from source
 
-For a byte-for-byte release build, use Node.js 22.18.0 and pnpm 10.14.0. From this repository's root, run the following commands.
+For a byte-for-byte release build, use Node.js 22.18.0 and npm 10.9.3. From this repository's root, run the following commands.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm test
-pnpm build
+npm ci
+npm test
+npm run build
 ```
 
 The three release files are available at the repository root. GitHub Actions builds each version from its tag and signs a provenance attestation for the files. To verify a downloaded asset, run `gh attestation verify main.js --repo wzhzzmzzy/obsidian-koalablog` (substitute `styles.css` or `manifest.json` as needed). The build also creates the ZIP distributed by the blog dashboard. The same plugin source is maintained with the [Koalablog server](https://github.com/wzhzzmzzy/koalablog/tree/main/plugins/obsidian-koalablog). The four shared modules under `src/lib/files/` implement the site's file paths and creation templates.
