@@ -1,7 +1,7 @@
 {
   "name": "koalablog-plugin-release",
   "private": true,
-  "version": "0.2.2",
+  "version": "0.2.3",
   "license": "MIT",
   "packageManager": "npm@10.9.3",
   "scripts": {
